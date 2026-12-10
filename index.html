@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СтройПульс — демо платформы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#FE4814; --navy:#121F4B; --yellow:#FEF577; --ink:#0A0A0A;
+  --cream:#F7F5F0; --white:#fff; --bord:rgba(10,10,10,.1);
+  --display:'Unbounded',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media(min-width:640px){.wrap{padding:0 32px}}
+
+/* ── nav ── */
+nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid var(--bord)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:1100px;margin:0 auto}
+@media(min-width:640px){.navin{padding:14px 32px}}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.5px;text-transform:uppercase}
+.logo b{background:var(--brand);color:#fff;padding:4px 7px}
+.logo span{color:var(--navy)}
+.tabs{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:9px 12px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(10,10,10,.5);white-space:nowrap;border:1px solid transparent}
+.tab.on{background:var(--navy);color:#fff}
+.scr{display:none}
+.scr.on{display:block}
+
+/* ── shared bits ── */
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--brand);display:inline-block}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--brand)}
+.h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.5px;font-size:24px;margin-top:8px}
+@media(min-width:640px){.h2{font-size:30px}}
+.btn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:8px;padding:12px 24px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:.15s}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:#d93a0f}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--brand)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-out{border:1px solid rgba(10,10,10,.25);color:rgba(10,10,10,.7)}.btn-out:hover{border-color:var(--ink);color:var(--ink)}
+.demoline{background:var(--ink);color:rgba(255,255,255,.7);text-align:center;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px}
+
+/* ── hero ── */
+.hero{background:var(--navy);color:#fff}
+.herogrid{display:grid;gap:36px;padding:44px 0 56px}
+@media(min-width:900px){.herogrid{grid-template-columns:1.5fr 1fr;gap:56px;align-items:center;padding:64px 0 80px}}
+.hero h1{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1.08;letter-spacing:-1px;font-size:30px;margin-top:22px}
+@media(min-width:640px){.hero h1{font-size:44px}}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin-top:20px;max-width:34em;color:rgba(255,255,255,.65);font-size:15px}
+.herobtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.15)}
+.stat{background:var(--navy);padding:20px}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:30px;color:var(--brand)}
+.stat span{display:block;margin-top:5px;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+/* ── smeta promo + анимация ── */
+.promo{background:var(--brand);color:#fff}
+.promogrid{display:grid;gap:32px;padding:48px 0}
+@media(min-width:900px){.promogrid{grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:64px 0}}
+.promo h2{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1.1;letter-spacing:-.5px;font-size:26px;margin-top:18px}
+@media(min-width:640px){.promo h2{font-size:36px}}
+.promo h2 mark{background:var(--yellow);color:var(--ink);padding:0 8px}
+.promo p{margin-top:18px;color:rgba(255,255,255,.9);font-size:15px;max-width:32em}
+.demo{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.doc{background:#fff;color:var(--ink);padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);transform:rotate(-1.6deg)}
+.doc .fname{font-size:11px;font-weight:800;border-bottom:1px solid var(--bord);padding-bottom:8px;margin-bottom:8px;display:flex;justify-content:space-between}
+.doc .fname i{font-style:normal;color:rgba(10,10,10,.4);font-weight:600}
+.drow{display:flex;justify-content:space-between;gap:8px;font-size:11px;padding:5px 0;color:rgba(10,10,10,.65)}
+.drow b{background:var(--yellow);padding:0 6px;font-weight:800;color:var(--ink);white-space:nowrap}
+.arrow{width:34px}
+.arrow svg{width:100%;display:block}
+.dash{stroke:var(--yellow);stroke-width:3;stroke-dasharray:6 6;animation:sp-dash .9s linear infinite}
+.receipt{position:relative;background:#fff;color:var(--ink);padding:14px 14px 20px;box-shadow:0 14px 34px rgba(0,0,0,.28);transform:rotate(1.5deg);font-variant-numeric:tabular-nums}
+.receipt .rname{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(10,10,10,.45);margin-bottom:8px}
+.rrow{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;color:rgba(10,10,10,.75);font-weight:600}
+.rtot{display:flex;justify-content:space-between;margin-top:8px;border-top:1px dashed rgba(10,10,10,.3);padding-top:8px;font-size:13px;font-weight:800}
+.rtot b{color:var(--brand)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:linear-gradient(45deg,#fff 3px,transparent 0) 0 0/12px 6px repeat-x,linear-gradient(-45deg,#fff 3px,transparent 0) 6px 0/12px 6px repeat-x}
+.sp-item{animation:sp-drop 9s ease-in-out infinite both}
+.sp-row{animation:sp-row 9s ease-out infinite both}
+.sp-total{animation:sp-total 9s ease-out infinite both}
+@keyframes sp-drop{0%,4%{opacity:0;transform:translateY(-8px)}10%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes sp-row{0%,6%{opacity:0;transform:translateX(-10px)}12%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes sp-total{0%,34%{opacity:0;transform:scale(.94)}40%,90%{opacity:1;transform:scale(1)}97%,100%{opacity:0}}
+@keyframes sp-dash{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.sp-item,.sp-row,.sp-total,.dash{animation:none!important}}
+
+/* ── мозаики категорий ── */
+.band{padding:48px 0}
+.bandhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.mosaic{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+@media(min-width:700px){.mosaic{grid-template-columns:repeat(4,1fr);gap:12px}}
+.tile{position:relative;aspect-ratio:4/3;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .num{font-family:var(--display);font-weight:700;font-size:13px;opacity:.45}
+.tile .name{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1.06;letter-spacing:-.3px;font-size:15px}
+@media(min-width:700px){.tile .name{font-size:17px}.tile{aspect-ratio:1}}
+
+/* ── карточки профилей ── */
+.cards{display:grid;gap:14px;margin-top:26px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}
+ .cards.two{grid-template-columns:repeat(2,1fr)}}
+.pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--bord)}
+.pcard .body{padding:18px;flex:1}
+.prow1{display:flex;align-items:flex-start;gap:12px}
+.ava{width:46px;height:46px;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px;color:#fff;background:var(--navy)}
+.pname{font-weight:800;font-size:14px;line-height:1.25}
+.prole{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(10,10,10,.45);margin-top:3px}
+.pmeta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;border-top:1px solid var(--bord);padding-top:12px;font-size:12px;color:rgba(10,10,10,.55)}
+.stars{color:var(--brand);letter-spacing:1px;font-size:12px}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(10,10,10,.1);border-top:1px solid var(--bord)}
+.cbtns a{display:flex;min-height:42px;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:.15s}
+.cb-call{background:var(--navy);color:#fff}.cb-call:hover{background:var(--brand)}
+.cb-wa{background:var(--brand);color:#fff}.cb-wa:hover{background:var(--navy)}
+
+/* ── тендеры ── */
+.tenders{background:var(--yellow);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)}
+.ocards{display:grid;gap:12px;margin-top:26px}
+.ocard{background:#fff;border:1px solid rgba(10,10,10,.12);box-shadow:0 2px 0 rgba(10,10,10,.08);padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ocard .cat{display:inline-block;background:var(--navy);color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px}
+.ocard .ttl{font-weight:800;margin-top:8px}
+.ocard .sub{font-size:12px;color:rgba(10,10,10,.55);margin-top:3px}
+.ocard .bud{font-family:var(--display);font-weight:800;font-size:15px;white-space:nowrap}
+.ocard .st{display:inline-flex;align-items:center;gap:6px;background:#41907A;color:#fff;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px}
+.ocard .st i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+
+/* ── how it works ── */
+.steps{display:grid;gap:1px;background:var(--bord);margin-top:26px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;padding:22px}
+.step .n{font-family:var(--display);font-weight:800;font-size:26px;color:rgba(10,10,10,.12);text-align:right}
+.step b{display:block;margin-top:10px;font-size:15px}
+.step p{margin-top:8px;font-size:13px;color:rgba(10,10,10,.55)}
+
+/* ── смета-экран ── */
+.page{padding:36px 0 56px}
+.page h1{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.5px;font-size:26px}
+@media(min-width:640px){.page h1{font-size:34px}}
+.page .lead{margin-top:12px;color:rgba(10,10,10,.6);font-size:14px;max-width:44em}
+.tblwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--bord);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(10,10,10,.45);text-align:left;padding:12px 14px;border-bottom:1px solid var(--bord)}
+td{padding:11px 14px;border-bottom:1px solid rgba(10,10,10,.06);font-size:13px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.buy{display:inline-block;background:rgba(18,31,75,.07);color:var(--navy);font-weight:700;font-size:12px;padding:5px 9px}
+.buy small{display:block;font-weight:600;font-size:10px;color:rgba(10,10,10,.5);margin-top:2px}
+.prices{border:1px solid var(--bord);background:#fff;margin-top:26px}
+.prices .phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-bottom:1px solid var(--bord)}
+.prices .phead b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:16px}
+.best{font-family:var(--display);font-weight:800;font-size:20px;color:var(--brand)}
+.best i{display:block;font-style:normal;font-family:var(--body);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(10,10,10,.45);text-align:right}
+.pos{padding:16px;border-bottom:1px solid rgba(10,10,10,.06)}
+.pos:last-child{border-bottom:0}
+.pos .pt{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.pos .pt b{font-size:14px}
+.tag{background:rgba(18,31,75,.07);color:var(--navy);font-weight:700;font-size:11px;padding:3px 8px}
+.pos .pf{font-size:11px;color:rgba(10,10,10,.5);margin-top:4px}
+.offergrid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:700px){.offergrid{grid-template-columns:1fr 1fr}}
+.offer{border:1px solid var(--bord);padding:12px}
+.offer.win{border-color:var(--brand);background:rgba(254,72,20,.05)}
+.offer .orow{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.offer .orow b{font-weight:800}
+.offer .oprice{font-family:var(--display);font-weight:800}
+.offer .odet{font-size:11px;color:rgba(10,10,10,.6);margin-top:4px}
+.buybtn{display:inline-flex;min-height:38px;align-items:center;gap:6px;background:var(--navy);color:#fff;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:10px;transition:.15s}
+.buybtn:hover{background:var(--brand)}
+.baskets{border-top:1px solid var(--bord);padding:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--bord);padding:8px 8px 8px 12px;font-size:13px}
+.chip .gobtn{background:var(--brand);color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:9px 12px}
+.note{font-size:11px;color:rgba(10,10,10,.45);margin-top:12px}
+
+/* ── тетрис-дом ── */
+.tetrisgrid{display:grid;gap:14px;margin-top:36px}
+@media(min-width:900px){.tetrisgrid{grid-template-columns:minmax(0,360px) 1fr;align-items:stretch}}
+.tpanel{position:relative;overflow:hidden;background:var(--navy);padding:24px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--bord)}
+.house{position:relative;width:292px;height:202px;margin:0 auto}
+.blk{position:absolute;width:52px;height:34px;animation:sp-td 13s ease-in-out infinite both}
+@keyframes sp-td{0%{transform:translateY(-280px);opacity:0}4%{opacity:1}10%{transform:translateY(0)}12%{transform:translateY(-7px)}14%,82%{transform:translateY(0);opacity:1}88%,100%{transform:translateY(70px);opacity:0}}
+.tcap{margin-top:20px;text-align:center;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tside{background:#fff;border:1px solid var(--bord);padding:26px;display:flex;flex-direction:column;justify-content:center}
+.tside h3{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.5px;font-size:20px}
+.tside p{margin-top:12px;font-size:13px;color:rgba(10,10,10,.6);max-width:34em}
+.tside .btn{margin-top:20px;align-self:flex-start}
+@media(prefers-reduced-motion:reduce){.blk{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* ── интерактив: смета-форма, поиск, модалка, тост ── */
+.smtopbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:26px}
+.smtopbar b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:16px}
+.smform{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:8px;margin-top:12px}
+@media(max-width:700px){.smform{grid-template-columns:minmax(0,1fr) 1fr}.smform .btn{grid-column:span 2}}
+.smform select,.smform input{width:100%;min-height:46px;border:1px solid rgba(10,10,10,.25);background:#fff;padding:10px 12px;font:600 14px var(--body);color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.smform select{background-image:linear-gradient(45deg,transparent 50%,rgba(10,10,10,.4) 50%),linear-gradient(135deg,rgba(10,10,10,.4) 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+.smform input[type=number]{text-align:right}
+input[type=number]::-webkit-inner-spin-button{opacity:0}
+.del{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(10,10,10,.15);color:rgba(10,10,10,.4);font-size:15px;line-height:1;background:#fff;cursor:pointer}
+.del:hover{border-color:#993333;color:#993333}
+.qty{width:74px;min-height:36px;border:1px solid rgba(10,10,10,.2);padding:6px 8px;font:700 13px var(--body);text-align:right;background:#fff}
+.qedit{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.empty{padding:22px;text-align:center;font-size:13px;color:rgba(10,10,10,.45)}
+.search{display:flex;gap:8px;margin-top:22px}
+.search input{flex:1;min-height:46px;border:1px solid rgba(10,10,10,.25);background:#fff;padding:10px 14px;font:600 14px var(--body);border-radius:0}
+.search select{min-height:46px;border:1px solid rgba(10,10,10,.25);background:#fff;padding:10px 34px 10px 12px;font:600 13px var(--body);border-radius:0;-webkit-appearance:none;appearance:none}
+.found{font-size:11px;color:rgba(10,10,10,.5);margin-top:10px}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45)}
+@media(min-width:700px){.modal{align-items:center}}
+.modal.on{display:flex}
+.mbox{width:100%;max-width:520px;background:#fff;padding:22px;margin:0 12px 12px;max-height:86vh;overflow:auto}
+@media(min-width:700px){.mbox{margin:12px}}
+.mbox h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:18px}
+.mbox .cl{float:right;background:none;font-size:20px;color:rgba(10,10,10,.4);width:30px;height:30px;cursor:pointer}
+.mbox .cl:hover{color:#993333}
+.mrow{margin-top:12px}
+.mrow label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(10,10,10,.45);margin-bottom:5px}
+.mrow input,.mrow select{width:100%;min-height:44px;border:1px solid rgba(10,10,10,.25);padding:9px 12px;font:600 14px var(--body);background:#fff;border-radius:0;-webkit-appearance:none;appearance:none}
+.mrow input.bad{border-color:#993333}
+.mfoot{display:flex;gap:8px;margin-top:18px}
+.mfoot .btn{flex:1}
+#toast{position:fixed;left:0;right:0;bottom:16px;z-index:120;display:flex;justify-content:center;pointer-events:none}
+#toast span{background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;padding:28px 16px;font-size:12px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="demoline">Демонстрация интерфейса · данные примерные · stroypulse</div>
+
+<nav>
+  <div class="navin">
+    <a class="logo" href="#" data-tab="home"><b>Строй</b><span>Пульс</span></a>
+    <div class="tabs">
+      <button class="tab on" data-tab="home">Главная</button>
+      <button class="tab" data-tab="smeta">Смета</button>
+      <button class="tab" data-tab="catalog">Каталог</button>
+      <button class="tab" data-tab="orders">Заказы</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ ГЛАВНАЯ ═══════════ -->
+<section class="scr on" id="scr-home">
+
+  <div class="hero">
+    <div class="wrap herogrid">
+      <div>
+        <span class="badge"><i></i> Маркетплейс строительной отрасли</span>
+        <h1>Стройка начинается<br>с <em>правильных</em><br>людей</h1>
+        <p>Строители, компании и поставщики материалов — на одной платформе.
+        Размещайте услуги и товары, находите подрядчиков, откликайтесь на заказы
+        и повышайте квалификацию.</p>
+        <div class="herobtns">
+          <button class="btn btn-brand" data-tab="catalog">Найти исполнителя →</button>
+          <button class="btn btn-ghost" data-tab="orders">Открытые заказы</button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>17</b><span>Компаний и мастеров</span></div>
+        <div class="stat"><b>19</b><span>Товаров и услуг</span></div>
+        <div class="stat"><b>5</b><span>Открытых заказов</span></div>
+        <div class="stat"><b>16</b><span>Курсов обучения</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo">
+    <div class="wrap promogrid">
+      <div>
+        <span class="badge"><i></i> Главная фишка платформы</span>
+        <h2>Загрузи смету —<br>получи <mark>чек в магазине</mark></h2>
+        <p>Загрузите ведомость из дизайн-проекта или архитектурного плана:
+        платформа пересчитает материалы с раскроем и запасом, соберёт корзины
+        магазинов-партнёров и покажет, где выгоднее купить. Останется выбрать бригаду.</p>
+        <div class="herobtns">
+          <button class="btn btn-navy" data-tab="smeta">Загрузить ведомость</button>
+        </div>
+      </div>
+      <div class="demo">
+        <div class="doc">
+          <div class="fname sp-item" style="animation-delay:.5s">ведомость_отделка.xlsx <i>xlsx</i></div>
+          <div class="drow sp-row" style="animation-delay:.75s"><span>Гипсокартон, 84 м²</span><b>30 листов</b></div>
+          <div class="drow sp-row" style="animation-delay:1s"><span>Керамогранит, 31 м²</span><b>24 уп</b></div>
+          <div class="drow sp-row" style="animation-delay:1.25s"><span>Кабель, 210 м</span><b>221 м</b></div>
+          <div class="drow sp-row" style="animation-delay:1.5s"><span>Профиль, 96 м</span><b>36 шт</b></div>
+        </div>
+        <div class="arrow">
+          <svg viewBox="0 0 34 60" fill="none"><path class="dash" d="M17 2 v44 M7 40 l10 12 10-12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="receipt">
+          <div class="rname sp-item" style="animation-delay:2s">Корзина · Леруа Мерлен</div>
+          <div class="rrow sp-row" style="animation-delay:2.2s"><span>ГКЛ × 30</span><span>16 470</span></div>
+          <div class="rrow sp-row" style="animation-delay:2.45s"><span>Керамогр. × 24</span><span>30 936</span></div>
+          <div class="rrow sp-row" style="animation-delay:2.7s"><span>Кабель × 221 м</span><span>30 719</span></div>
+          <div class="rrow sp-row" style="animation-delay:2.95s"><span>Профиль × 36</span><span>7 884</span></div>
+          <div class="rtot sp-total" style="animation-delay:3.4s"><span>ИТОГО</span><b>86 009 ₽</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap band">
+    <div class="bandhead">
+      <div>
+        <span class="kicker">Услуги</span>
+        <div class="h2">Найдите исполнителя</div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <div class="tile" style="background:#FE4814;color:#fff"><span class="num">01</span><span class="name">Общестрои-тельные работы</span></div>
+      <div class="tile" style="background:#3AAAFA;color:#0A0A0A"><span class="num">02</span><span class="name">Электро<br>монтаж</span></div>
+      <div class="tile" style="background:#41907A;color:#fff"><span class="num">03</span><span class="name">Сантехника и отопление</span></div>
+      <div class="tile" style="background:#BFBDA7;color:#0A0A0A"><span class="num">04</span><span class="name">Отделочные работы</span></div>
+      <div class="tile" style="background:#993333;color:#fff"><span class="num">05</span><span class="name">Кровля и фасады</span></div>
+      <div class="tile" style="background:#847E96;color:#fff"><span class="num">06</span><span class="name">Проекти-рование</span></div>
+      <div class="tile" style="background:#6575A8;color:#fff"><span class="num">07</span><span class="name">Демонтаж</span></div>
+      <div class="tile" style="background:#FEF577;color:#0A0A0A"><span class="num">08</span><span class="name">Аренда спецтехники</span></div>
+    </div>
+  </div>
+
+  <div class="wrap band" style="padding-top:0">
+    <div class="bandhead">
+      <div>
+        <span class="kicker">Материалы</span>
+        <div class="h2">Закупите материалы</div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <div class="tile" style="background:#BFBDA7;color:#0A0A0A"><span class="num">01</span><span class="name">Цемент и сухие смеси</span></div>
+      <div class="tile" style="background:#993333;color:#fff"><span class="num">02</span><span class="name">Кирпич и блоки</span></div>
+      <div class="tile" style="background:#6575A8;color:#fff"><span class="num">03</span><span class="name">Металло<br>прокат</span></div>
+      <div class="tile" style="background:#41907A;color:#fff"><span class="num">04</span><span class="name">Пило<br>материалы</span></div>
+      <div class="tile" style="background:#847E96;color:#fff"><span class="num">05</span><span class="name">Изоляция и кровля</span></div>
+      <div class="tile" style="background:#3AAAFA;color:#0A0A0A"><span class="num">06</span><span class="name">Электрика и кабель</span></div>
+      <div class="tile" style="background:#FE4814;color:#fff"><span class="num">07</span><span class="name">Инструмент и оснастка</span></div>
+      <div class="tile" style="background:#FEF577;color:#0A0A0A"><span class="num">08</span><span class="name">Отделочные материалы</span></div>
+    </div>
+  </div>
+
+  <div class="wrap band" style="padding-top:0">
+    <div class="bandhead">
+      <div>
+        <span class="kicker">Компании</span>
+        <div class="h2">Исполнители</div>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava">СМ</span>
+            <div><div class="pname">СК «Монолит-Строй»</div><div class="prole">Подрядчик · Москва</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,7</b><span>(3 отзыва)</span><span>· 14 заказов</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74951203456">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74951203456?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20%D0%A1%D1%82%D1%80%D0%BE%D0%B9%D0%9F%D1%83%D0%BB%D1%8C%D1%81." target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#FE4814">УД</span>
+            <div><div class="pname">Бригада «Уютный Дом»</div><div class="prole">Подрядчик · Санкт-Петербург</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★☆</span><b>4,4</b><span>(2 отзыва)</span><span>· 9 заказов</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78125557890">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78125557890?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20%D0%A1%D1%82%D1%80%D0%BE%D0%B9%D0%9F%D1%83%D0%BB%D1%8C%D1%81." target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#41907A">КП</span>
+            <div><div class="pname">КровляПрофи</div><div class="prole">Подрядчик · Екатеринбург</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,9</b><span>(5 отзывов)</span><span>· 21 заказ</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+73433001212">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/73433001212?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20%D0%A1%D1%82%D1%80%D0%BE%D0%B9%D0%9F%D1%83%D0%BB%D1%8C%D1%81." target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tenders">
+    <div class="wrap band">
+      <div class="bandhead">
+        <div>
+          <span class="kicker">▦ Доска заказов</span>
+          <div class="h2">Актуальные тендеры</div>
+        </div>
+        <button class="btn btn-navy" data-tab="orders">Все заказы</button>
+      </div>
+      <div class="ocards">
+        <div class="ocard">
+          <div style="flex:1;min-width:200px">
+            <span class="cat">Цемент и сухие смеси</span> <span class="st"><i></i>Открыт</span>
+            <div class="ttl">Поставка цемента М500 — 120 тонн</div>
+            <div class="sub">ООО «Девелопмент «Новый Город» · Москва</div>
+          </div>
+          <div class="bud">5 800 000 ₽</div>
+        </div>
+        <div class="ocard">
+          <div style="flex:1;min-width:200px">
+            <span class="cat">Электромонтаж</span> <span class="st"><i></i>Открыт</span>
+            <div class="ttl">Электромонтаж в ЖК «Северный парк», секция Б</div>
+            <div class="sub">Илья Ковалёв (частный заказчик) · Москва</div>
+          </div>
+          <div class="bud">9 200 000 ₽</div>
+        </div>
+        <div class="ocard">
+          <div style="flex:1;min-width:200px">
+            <span class="cat">Отделочные материалы</span> <span class="st"><i></i>Открыт</span>
+            <div class="ttl">Закупка отделочных материалов для 5 объектов</div>
+            <div class="sub">СК «Монолит-Строй» · Санкт-Петербург</div>
+          </div>
+          <div class="bud">450 000 ₽</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap band">
+    <span class="kicker">Просто</span>
+    <div class="h2">Как это работает</div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <b>Зарегистрируйтесь и выберите роль</b>
+        <p>Заказчик размещает заказы, исполнитель предлагает услуги, поставщик продаёт материалы.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <b>Разместите услуги, товары или заказ</b>
+        <p>Заполните карточку компании, добавьте объявления или опубликуйте тендер с бюджетом.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <b>Получайте отклики и выбирайте</b>
+        <p>Сравнивайте предложения по цене и рейтингу, выбирайте исполнителя и завершайте сделку.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════ СМЕТА ═══════════ -->
+<section class="scr" id="scr-smeta">
+  <div class="wrap page">
+    <span class="kicker">Главная фишка</span>
+    <h1 style="margin-top:8px">Ведомость → корзина → мастер</h1>
+    <p class="lead">Загрузите файл дизайн-проекта (Excel/PDF) — платформа распознаёт позиции,
+    пересчитывает в «к закупке» с раскроем и запасом, показывает корзины магазинов и предлагает исполнителей.</p>
+
+    <div class="smtopbar">
+      <b>Ведомость материалов</b>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-out" id="smExample">Загрузить пример</button>
+        <button class="btn btn-navy" id="smClear">Ввести заново</button>
+      </div>
+    </div>
+    <div class="smform">
+      <select id="smPos" aria-label="Позиция ведомости"></select>
+      <input id="smQty" type="number" min="1" step="any" inputmode="decimal" placeholder="Кол-во">
+      <button class="btn btn-brand" id="smAdd">+ Добавить</button>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>Наименование</th><th>Ед.</th><th>Кол-во</th><th>К закупке (раскрой)</th><th></th></tr></thead>
+        <tbody id="smBody"></tbody>
+      </table>
+    </div>
+    <div id="smPrices"></div>
+
+    <p class="note" style="margin-top:16px">Не бывает одного «правильного» формата: одни магазины режут кабель
+    по метру, другие продают бухтами; краска — вёдрами 5 и 10 л. Платформа считает по фасовке
+    каждого магазина и показывает оба варианта.</p>
+  </div>
+</section>
+
+<!-- ═══════════ КАТАЛОГ ═══════════ -->
+<section class="scr" id="scr-catalog">
+  <div class="wrap page">
+    <span class="kicker">Каталог</span>
+    <h1 style="margin-top:8px">Компании и мастера</h1>
+    <p class="lead">Под каждой карточкой — прямые кнопки связи: позвонить или написать в WhatsApp.
+    Рейтинг складывается из отзывов заказчиков и завершённых заказов.</p>
+
+    <div class="search">
+      <input id="catQ" type="search" placeholder="Поиск: компания, услуга, город…" aria-label="Поиск по каталогу">
+      <select id="catRole" aria-label="Фильтр по роли">
+        <option value="all">Все роли</option>
+        <option value="Подрядчик">Подрядчики</option>
+        <option value="Поставщик">Поставщики</option>
+      </select>
+    </div>
+    <div class="found" id="catFound"></div>
+    <div class="cards two">
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava">СМ</span>
+            <div><div class="pname">СК «Монолит-Строй» <span title="Проверено" style="color:#121F4B">✔</span></div><div class="prole">Подрядчик · Общестроительные работы</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,7</b><span>(3 отзыва)</span><span>· 14 заказов · Москва</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74951203456">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74951203456" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#FE4814">ЭМ</span>
+            <div><div class="pname">ЭлектроМир <span title="Проверено" style="color:#121F4B">✔</span></div><div class="prole">Подрядчик · Электромонтаж</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>5,0</b><span>(4 отзыва)</span><span>· 11 заказов · Санкт-Петербург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78124256070">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78124256070" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#41907A">КП</span>
+            <div><div class="pname">КровляПрофи</div><div class="prole">Подрядчик · Кровля и фасады</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,9</b><span>(5 отзывов)</span><span>· 21 заказ · Екатеринбург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+73433001212">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/73433001212" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#847E96">МТ</span>
+            <div><div class="pname">МеталлТорг</div><div class="prole">Поставщик · Металлопрокат</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★☆</span><b>4,6</b><span>(2 отзыва)</span><span>· Москва</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74956402010">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74956402010" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#3AAAFA">СУ</span>
+            <div><div class="pname">СтройБаза «Урал»</div><div class="prole">Поставщик · Материалы</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,8</b><span>(3 отзыва)</span><span>· Екатеринбург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+73437778899">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/73437778899" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#6575A8">УД</span>
+            <div><div class="pname">Бригада «Уютный Дом»</div><div class="prole">Подрядчик · Отделочные работы</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★☆</span><b>4,4</b><span>(2 отзыва)</span><span>· 9 заказов · Санкт-Петербург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78125557890">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78125557890" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ЗАКАЗЫ ═══════════ -->
+<section class="scr" id="scr-orders">
+  <div class="wrap page">
+    <span class="kicker">Доска заказов</span>
+    <h1 style="margin-top:8px">Заказы и тендеры</h1>
+    <p class="lead">Заказчики размещают работы и закупки — исполнители и поставщики откликаются.</p>
+
+    <div class="ocards" style="margin-top:24px">
+      <div class="ocard">
+        <div style="flex:1;min-width:200px">
+          <span class="cat">Цемент и сухие смеси</span> <span class="st"><i></i>Открыт</span>
+          <div class="ttl">Поставка цемента М500 — 120 тонн</div>
+          <div class="sub">ООО «Девелопмент «Новый Город» · Москва · откликов: 4</div>
+        </div>
+        <div class="bud">5 800 000 ₽</div>
+      </div>
+      <div class="ocard">
+        <div style="flex:1;min-width:200px">
+          <span class="cat">Электромонтаж</span> <span class="st"><i></i>Открыт</span>
+          <div class="ttl">Электромонтаж в ЖК «Северный парк», секция Б</div>
+          <div class="sub">Илья Ковалёв (частный заказчик) · Москва · откликов: 7</div>
+        </div>
+        <div class="bud">9 200 000 ₽</div>
+      </div>
+      <div class="ocard">
+        <div style="flex:1;min-width:200px">
+          <span class="cat">Отделочные материалы</span> <span class="st"><i></i>Открыт</span>
+          <div class="ttl">Закупка отделочных материалов для 5 объектов</div>
+          <div class="sub">СК «Монолит-Строй» · Санкт-Петербург · откликов: 2</div>
+        </div>
+        <div class="bud">450 000 ₽</div>
+      </div>
+    </div>
+
+    <div class="tetrisgrid">
+      <div class="tpanel">
+        <div class="house">
+          <span class="blk" style="left:0;top:168px;background:#F7F5F0;animation-delay:0s"></span>
+          <span class="blk" style="left:60px;top:168px;background:#F7F5F0;animation-delay:.4s"></span>
+          <span class="blk" style="left:120px;top:168px;background:#F7F5F0;animation-delay:.8s"></span>
+          <span class="blk" style="left:180px;top:168px;background:#F7F5F0;animation-delay:1.2s"></span>
+          <span class="blk" style="left:240px;top:168px;background:#F7F5F0;animation-delay:1.6s"></span>
+          <span class="blk" style="left:0;top:126px;background:#F7F5F0;animation-delay:2s"></span>
+          <span class="blk" style="left:120px;top:126px;background:#FE4814;animation-delay:2.4s"></span>
+          <span class="blk" style="left:240px;top:126px;background:#F7F5F0;animation-delay:2.8s"></span>
+          <span class="blk" style="left:0;top:84px;background:#F7F5F0;animation-delay:3.2s"></span>
+          <span class="blk" style="left:120px;top:84px;background:#FEF577;animation-delay:3.6s"></span>
+          <span class="blk" style="left:240px;top:84px;background:#F7F5F0;animation-delay:4s"></span>
+          <span class="blk" style="left:60px;top:42px;background:#FE4814;animation-delay:4.4s"></span>
+          <span class="blk" style="left:120px;top:42px;background:#FE4814;animation-delay:4.8s"></span>
+          <span class="blk" style="left:180px;top:42px;background:#FE4814;animation-delay:5.2s"></span>
+          <span class="blk" style="left:120px;top:0;background:#FE4814;animation-delay:5.6s"></span>
+        </div>
+        <div class="tcap">Каждый заказ — блок будущего дома</div>
+      </div>
+      <div class="tside">
+        <h3>Заказы собираются в дома</h3>
+        <p>Разместите заказ или тендер — исполнители и поставщики откликнутся,
+        а смета превратится в готовую корзину материалов.</p>
+        <button class="btn btn-brand" id="ordAdd" style="margin-top:20px;align-self:flex-start">Разместить заказ +</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>СтройПульс</b> — маркетплейс строительной отрасли<br>
+  Демонстрация интерфейса · октябрь 2026
+</footer>
+
+<div class="modal" id="ordModal" role="dialog" aria-modal="true" aria-label="Разместить заказ">
+  <div class="mbox">
+    <button class="cl" id="ordClose" aria-label="Закрыть">✕</button>
+    <h3>Разместить заказ</h3>
+    <div class="mrow">
+      <label for="ordCat">Категория</label>
+      <select id="ordCat">
+        <optgroup label="Услуги">
+          <option>Общестроительные работы</option>
+          <option>Электромонтаж</option>
+          <option>Сантехника и отопление</option>
+          <option>Отделочные работы</option>
+          <option>Кровля и фасады</option>
+          <option>Проектирование</option>
+          <option>Демонтаж</option>
+          <option>Аренда спецтехники</option>
+        </optgroup>
+        <optgroup label="Материалы">
+          <option>Цемент и сухие смеси</option>
+          <option>Кирпич и блоки</option>
+          <option>Металлопрокат</option>
+          <option>Пиломатериалы</option>
+          <option>Изоляция и кровля</option>
+          <option>Электрика и кабель</option>
+          <option>Инструмент и оснастка</option>
+          <option>Отделочные материалы</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="mrow">
+      <label for="ordTitle">Что нужно</label>
+      <input id="ordTitle" placeholder="Например: Штукатурка стен 120 м², материал заказчика">
+    </div>
+    <div class="mrow">
+      <label for="ordBud">Бюджет, ₽</label>
+      <input id="ordBud" type="number" min="0" step="any" inputmode="decimal" placeholder="450000">
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-out" id="ordCancel">Отмена</button>
+      <button class="btn btn-brand" id="ordGo">Разместить</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+// ── вкладки ──
+document.querySelectorAll('[data-tab]').forEach(function(el){
+  el.addEventListener('click', function(e){
+    e.preventDefault();
+    var t = el.getAttribute('data-tab');
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on', b.getAttribute('data-tab')===t)});
+    document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on', s.id==='scr-'+t)});
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ── тост ──
+var toastEl = document.getElementById('toast'), toastTimer = null;
+function toast(msg){
+  toastEl.innerHTML = '';
+  var s = document.createElement('span');
+  s.textContent = msg;
+  toastEl.appendChild(s);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.innerHTML = ''; }, 2600);
+}
+
+// ── утилиты ──
+function plural(n, one, few, many){
+  n = Math.round(n);
+  var m10 = n % 10, m100 = n % 100;
+  if(m10 === 1 && m100 !== 11) return one;
+  if(m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+  return many;
+}
+function fmtN(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function fmt(n){ return fmtN(n) + ' ₽'; }
+function qtxt(q){ return String(q).replace('.', ','); }
+function parseQty(v){
+  var n = parseFloat(String(v).trim().replace(/\s/g,'').replace(',','.'));
+  return (isFinite(n) && n > 0) ? n : NaN;
+}
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── демо-база сметы: позиции, раскрой, цены партнёров ──
+var SHOPS = {
+  dachnik:{name:'Дачник Строительный', link:null},
+  lerua:{name:'Леруа Мерлен', link:'https://lemanapro.ru'},
+  petr:{name:'Петрович', link:'https://petrovich.ru'},
+  opt:{name:'ОптСтрой МСК', link:null}
+};
+var POS = {
+  gkl:{name:'Гипсокартон Волма 12,5 мм', unit:'м²', sample:84,
+    buy:function(q){ return Math.ceil(q/3*1.07); },
+    label:function(q){ var b=this.buy(q); return b+' '+plural(b,'лист','листа','листов'); },
+    sub:function(q){ return qtxt(q)+' м² ÷ 3 × 1,07'; },
+    prices:{
+      dachnik:{p:385, det:'ГКЛ Волма 12,5 (розница) · {p} ₽ × {k} листов'},
+      lerua:{p:549, det:'ГКЛ Волма 12,5 мм 1200×2500 (ГСП-А) · {p} ₽ × {k} листов'},
+      petr:{p:639, det:'Гипсокартон Knauf ГСП-А 12,5 мм · {p} ₽ × {k} листов'},
+      opt:{p:339, det:'ГКЛ Волма 12,5 (опт, от производителя) · {p} ₽ × {k} листов'}
+    }},
+  keram:{name:'Керамогранит 60×60', unit:'м²', sample:31,
+    buy:function(q){ return Math.ceil(q/1.44*1.10); },
+    label:function(q){ return this.buy(q)+' уп (1,44 м²)'; },
+    sub:function(q){ return qtxt(q)+' м² ÷ 1,44 × 1,10'; },
+    prices:{
+      dachnik:{p:1075, det:'Керамогранит 60×60 матовый (розница) · {p} ₽ × {k} уп'},
+      lerua:{p:1049, det:'Керамогранит 60×60 Estima · {p} ₽ × {k} уп'},
+      petr:{p:1199, det:'Керамогранит 60×60 Cersanit · {p} ₽ × {k} уп'},
+      opt:{p:995, det:'Керамогранит 60×60 (опт, паллета) · {p} ₽ × {k} уп'}
+    }},
+  kabel:{name:'Кабель ВВГнг(А)-LS 3×2,5', unit:'м', sample:210,
+    buy:function(q){ return Math.ceil(q*1.05); },
+    buhty:function(q){ return Math.ceil(q/100); },
+    label:function(q){ var b=this.buy(q), k=this.buhty(q); return b+' м нарезкой (или '+k+' '+plural(k,'бухта','бухты','бухт')+')'; },
+    sub:function(q){ return qtxt(q)+' м +5% → '+this.buy(q)+' м · или '+this.buhty(q)+'×100 м бухтами'; },
+    prices:{
+      dachnik:{p:89, det:'Кабель ПВС 2×1,5 — нарезка · {p} ₽/м × {n} м'},
+      lerua:{p:139, det:'ВВГнг(А)-LS 3×2,5 — нарезка · {p} ₽/м × {n} м'},
+      petr:{p:145, det:'ВВГ нг 3×2,5 ГОСТ (м/п) · {p} ₽/м × {n} м'},
+      opt:{p:11900, per:100, det:'ВВГнг(А)-LS 3×2,5 (опт), бухта 100 м · {p} ₽ × {k}'}
+    }},
+  prof:{name:'Профиль ПН 50×40 (3 м)', unit:'м', sample:96,
+    buy:function(q){ return Math.ceil(q/3*1.10); },
+    label:function(q){ return this.buy(q)+' шт (3 м)'; },
+    sub:function(q){ return qtxt(q)+' м ÷ 3 × 1,10'; },
+    prices:{
+      dachnik:{p:95, det:'Профиль ПН 50×40 (розница) · {p} ₽ × {k} шт'},
+      lerua:{p:149, det:'Профиль ПН 50×40 Knauf · {p} ₽ × {k} шт'},
+      petr:{p:159, det:'Профиль ПН 50×40 ГОСТ · {p} ₽ × {k} шт'},
+      opt:{p:89, det:'Профиль ПН 50×40 (опт) · {p} ₽ × {k} шт'}
+    }},
+  kraska:{name:'Краска интерьерная (ведро 5 л)', unit:'м²', sample:120,
+    buy:function(q){ return Math.ceil(q/40*1.10); },
+    label:function(q){ var b=this.buy(q); return b+' '+plural(b,'ведро','ведра','вёдер')+' 5 л'; },
+    sub:function(q){ return qtxt(q)+' м² · 8 м²/л × 5 л ведро'; },
+    prices:{
+      dachnik:{p:2750, det:'Краска интерьерная белая 5 л (розница) · {p} ₽ × {k} ведра'},
+      lerua:{p:3190, det:'Краска интерьерная белая 5 л · {p} ₽ × {k} ведра'},
+      petr:{p:3590, det:'Краска интерьерная белая 5 л Dulux · {p} ₽ × {k} ведра'},
+      opt:{p:2990, det:'Краска интерьерная белая 5 л (опт) · {p} ₽ × {k} ведра'}
+    }}
+};
+var bill = []; // [{id, qty}]
+
+// ── смета: ввод и пересчёт ──
+var smBody = document.getElementById('smBody');
+var smPrices = document.getElementById('smPrices');
+var smPos = document.getElementById('smPos');
+var smQty = document.getElementById('smQty');
+Object.keys(POS).forEach(function(id){
+  var o = document.createElement('option');
+  o.value = id;
+  o.textContent = POS[id].name + ' (' + POS[id].unit + ')';
+  smPos.appendChild(o);
+});
+
+function shopOffer(p, q, sh){
+  var pr = p.prices[sh];
+  if(!pr) return null;
+  var b = p.buy(q);
+  var per = pr.per || 1;
+  var k = Math.ceil(b/per);
+  return {cost: k*pr.p, k: k, b: b,
+          det: pr.det.replace('{p}', fmtN(pr.p)).replace('{n}', b).replace('{k}', k)};
+}
+
+function render(){
+  smBody.innerHTML = '';
+  if(!bill.length){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="empty" colspan="5">Нет позиций — добавьте позицию выше или нажмите «Загрузить пример»</td>';
+    smBody.appendChild(tr);
+  }
+  bill.forEach(function(r, i){
+    var p = POS[r.id];
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><b>'+p.name+'</b></td><td>'+p.unit+'</td>'+
+      '<td><input class="qty" type="number" min="1" step="any" inputmode="decimal" data-i="'+i+'" value="'+r.qty+'" aria-label="Количество"></td>'+
+      '<td><span class="buy">'+p.label(r.qty)+'<small>'+p.sub(r.qty)+'</small></span></td>'+
+      '<td><button class="del" data-i="'+i+'" aria-label="Удалить позицию">✕</button></td>';
+    smBody.appendChild(tr);
+  });
+  renderPrices();
+}
+
+function renderPrices(){
+  if(!bill.length){ smPrices.innerHTML = ''; return; }
+  var best = 0, baskets = {}, posCount = {}, html = '';
+  html += '<div class="prices"><div class="phead"><b>Цены партнёров</b><div class="best"><i>Выгодная корзина</i>';
+  bill.forEach(function(r){
+    var p = POS[r.id];
+    var offers = [], min = null;
+    Object.keys(SHOPS).forEach(function(sh){
+      var o = shopOffer(p, r.qty, sh);
+      if(o){
+        offers.push({sh:sh, o:o});
+        baskets[sh] = (baskets[sh]||0) + o.cost;
+        posCount[sh] = (posCount[sh]||0) + 1;
+        if(min === null || o.cost < min.o.cost) min = {sh:sh, o:o};
+      }
+    });
+    if(min) best += min.o.cost;
+    html += '<div class="pos"><div class="pt"><b>'+p.name+'</b><span class="tag">к закупке: '+p.label(r.qty)+'</span></div>'+
+            '<div class="pf">'+p.sub(r.qty)+' — считаем по фасовке каждого магазина</div><div class="offergrid">';
+    offers.forEach(function(e){
+      var win = (e.sh === min.sh && e.o.cost === min.o.cost);
+      html += '<div class="offer'+(win?' win':'')+'"><div class="orow"><b>'+SHOPS[e.sh].name+'</b><span class="oprice">'+fmt(e.o.cost)+'</span></div>'+
+             '<div class="odet">'+e.o.det+'</div>';
+      if(SHOPS[e.sh].link) html += '<a class="buybtn" href="'+SHOPS[e.sh].link+'" target="_blank" rel="noopener">Купить у партнёра ↗</a>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+  var chips = '';
+  Object.keys(SHOPS).forEach(function(sh){
+    if(!posCount[sh]) return;
+    var go;
+    if(SHOPS[sh].link) go = '<a class="gobtn" href="'+SHOPS[sh].link+'" target="_blank" rel="noopener">В корзину</a>';
+    else go = '<a class="gobtn" href="#" data-demo="'+SHOPS[sh].name+'">В корзину</a>';
+    chips += '<span class="chip"><span><b>'+SHOPS[sh].name+'</b>: '+fmt(baskets[sh])+' ('+posCount[sh]+' поз.)</span>'+go+'</span>';
+  });
+  html += fmt(best) + '</div></div>' +
+    '<div class="baskets"><b style="font-size:13px">Корзина одним магазином (если покупать всё, где выгоднее)</b>'+
+    '<div class="chips">'+chips+'</div>'+
+    '<p class="note">Демо: кнопка ведёт на сайт партнёра. Автоматическая сборка корзины на стороне магазина — после подключения партнёрских API сетей.</p></div></div>';
+  smPrices.innerHTML = html;
+}
+
+function loadExample(){
+  bill = Object.keys(POS).map(function(id){ return {id:id, qty:POS[id].sample}; });
+  render();
+}
+
+document.getElementById('smExample').addEventListener('click', function(){
+  loadExample();
+  toast('Пример ведомости загружен — меняйте количества, всё пересчитается');
+});
+document.getElementById('smClear').addEventListener('click', function(){
+  bill = [];
+  render();
+  toast('Ведомость очищена — введите позиции заново');
+});
+document.getElementById('smAdd').addEventListener('click', function(){
+  var id = smPos.value;
+  var q = parseQty(smQty.value);
+  if(isNaN(q)){ toast('Введите количество больше нуля'); return; }
+  var hit = null;
+  bill.forEach(function(r){ if(r.id === id) hit = r; });
+  if(hit){ hit.qty = q; toast('Количество обновлено: ' + POS[id].name); }
+  else { bill.push({id:id, qty:q}); toast('Добавлено: ' + POS[id].name); }
+  smQty.value = '';
+  render();
+});
+smQty.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('smAdd').click(); }
+});
+smBody.addEventListener('change', function(e){
+  var t = e.target;
+  if(!t.classList || !t.classList.contains('qty')) return;
+  var i = +t.getAttribute('data-i');
+  var q = parseQty(t.value);
+  if(isNaN(q)){ toast('Количество должно быть больше нуля'); t.value = bill[i].qty; return; }
+  bill[i].qty = q;
+  render();
+});
+smBody.addEventListener('click', function(e){
+  var t = e.target;
+  if(!t.classList || !t.classList.contains('del')) return;
+  var i = +t.getAttribute('data-i');
+  var nm = POS[bill[i].id].name;
+  bill.splice(i, 1);
+  render();
+  toast('Удалено: ' + nm);
+});
+smPrices.addEventListener('click', function(e){
+  var t = e.target;
+  if(t.classList && t.classList.contains('gobtn') && t.getAttribute('data-demo')){
+    e.preventDefault();
+    toast('Демо: автоматическая сборка корзины «' + t.getAttribute('data-demo') + '» — после подключения API партнёра');
+  }
+});
+
+// ── каталог: поиск и фильтр ──
+var catCards = [].slice.call(document.querySelectorAll('#scr-catalog .pcard'));
+var catQ = document.getElementById('catQ');
+var catRole = document.getElementById('catRole');
+catCards.forEach(function(c){
+  var role = (c.querySelector('.prole').textContent.split('·')[0] || '').trim();
+  c.setAttribute('data-role', role);
+  c.setAttribute('data-search', (c.textContent || '').toLowerCase().replace(/\s+/g,' '));
+});
+function catFilter(){
+  var q = (catQ.value || '').trim().toLowerCase().replace(/\s+/g,' ');
+  var role = catRole.value;
+  var n = 0;
+  catCards.forEach(function(c){
+    var ok = (role === 'all' || c.getAttribute('data-role') === role) &&
+              (!q || c.getAttribute('data-search').indexOf(q) > -1);
+    c.style.display = ok ? '' : 'none';
+    if(ok) n++;
+  });
+  document.getElementById('catFound').textContent = 'Найдено: ' + n + ' из ' + catCards.length;
+}
+catQ.addEventListener('input', catFilter);
+catRole.addEventListener('change', catFilter);
+catFilter();
+
+// ── заказы: модалка размещения ──
+var ordModal = document.getElementById('ordModal');
+var ordTitle = document.getElementById('ordTitle');
+var ordBud = document.getElementById('ordBud');
+var ordCat = document.getElementById('ordCat');
+function ordOpen(){ ordModal.classList.add('on'); ordTitle.focus(); }
+function ordCloseFn(){
+  ordModal.classList.remove('on');
+  ordTitle.value = ''; ordBud.value = '';
+  ordTitle.classList.remove('bad'); ordBud.classList.remove('bad');
+}
+document.getElementById('ordAdd').addEventListener('click', ordOpen);
+document.getElementById('ordClose').addEventListener('click', ordCloseFn);
+document.getElementById('ordCancel').addEventListener('click', ordCloseFn);
+ordModal.addEventListener('click', function(e){ if(e.target === ordModal) ordCloseFn(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && ordModal.classList.contains('on')) ordCloseFn();
+});
+document.getElementById('ordGo').addEventListener('click', function(){
+  var title = ordTitle.value.trim();
+  var bud = parseQty(ordBud.value);
+  if(title.length < 3){ ordTitle.classList.add('bad'); ordTitle.focus(); toast('Опишите, что нужно (минимум 3 символа)'); return; }
+  ordTitle.classList.remove('bad');
+  if(isNaN(bud)){ ordBud.classList.add('bad'); ordBud.focus(); toast('Укажите бюджет больше нуля'); return; }
+  ordBud.classList.remove('bad');
+  var card = document.createElement('div');
+  card.className = 'ocard';
+  card.innerHTML = '<div style="flex:1;min-width:200px">'+
+    '<span class="cat">'+esc(ordCat.value)+'</span> <span class="st"><i></i>Открыт</span>'+
+    '<div class="ttl">'+esc(title)+'</div>'+
+    '<div class="sub">Вы · демо-пользователь · откликов: 0</div></div>'+
+    '<div class="bud">'+fmt(bud)+'</div>';
+  var list = document.querySelector('#scr-orders .ocards');
+  list.insertBefore(card, list.firstChild);
+  ordCloseFn();
+  toast('Заказ размещён (демо): ' + title);
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// ── старт: показать пример ведомости ──
+loadExample();
+</script>
+</body>
+</html>
