@@ -206,8 +206,12 @@ input[type=number]::-webkit-inner-spin-button{opacity:0}
 .qty{width:74px;min-height:36px;border:1px solid rgba(10,10,10,.2);padding:6px 8px;font:700 13px var(--body);text-align:right;background:#fff}
 .qedit{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .empty{padding:22px;text-align:center;font-size:13px;color:rgba(10,10,10,.45)}
-.search{display:flex;gap:8px;margin-top:22px}
-.search input{flex:1;min-height:46px;border:1px solid rgba(10,10,10,.25);background:#fff;padding:10px 14px;font:600 14px var(--body);border-radius:0}
+.search{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.search input{flex:1 1 180px;min-height:46px;border:1px solid rgba(10,10,10,.25);background:#fff;padding:10px 14px;font:600 14px var(--body);border-radius:0}
+.tile[data-cat]{cursor:pointer;transition:transform .15s}
+.tile[data-cat]:hover{transform:translateY(-2px)}
+.tile[data-cat]:active{transform:translateY(0)}
+.tile[data-cat]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .search select{min-height:46px;border:1px solid rgba(10,10,10,.25);background:#fff;padding:10px 34px 10px 12px;font:600 13px var(--body);border-radius:0;-webkit-appearance:none;appearance:none}
 .found{font-size:11px;color:rgba(10,10,10,.5);margin-top:10px}
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45)}
@@ -314,14 +318,14 @@ footer b{color:#fff}
       </div>
     </div>
     <div class="mosaic">
-      <div class="tile" style="background:#FE4814;color:#fff"><span class="num">01</span><span class="name">Общестрои-тельные работы</span></div>
-      <div class="tile" style="background:#3AAAFA;color:#0A0A0A"><span class="num">02</span><span class="name">Электро<br>монтаж</span></div>
-      <div class="tile" style="background:#41907A;color:#fff"><span class="num">03</span><span class="name">Сантехника и отопление</span></div>
-      <div class="tile" style="background:#BFBDA7;color:#0A0A0A"><span class="num">04</span><span class="name">Отделочные работы</span></div>
-      <div class="tile" style="background:#993333;color:#fff"><span class="num">05</span><span class="name">Кровля и фасады</span></div>
-      <div class="tile" style="background:#847E96;color:#fff"><span class="num">06</span><span class="name">Проекти-рование</span></div>
-      <div class="tile" style="background:#6575A8;color:#fff"><span class="num">07</span><span class="name">Демонтаж</span></div>
-      <div class="tile" style="background:#FEF577;color:#0A0A0A"><span class="num">08</span><span class="name">Аренда спецтехники</span></div>
+      <div class="tile" data-cat="Общестроительные работы" role="button" tabindex="0" aria-label="Общестроительные работы — исполнители" style="background:#FE4814;color:#fff"><span class="num">01</span><span class="name">Общестрои-тельные работы</span></div>
+      <div class="tile" data-cat="Электромонтаж" role="button" tabindex="0" aria-label="Электромонтаж — исполнители" style="background:#3AAAFA;color:#0A0A0A"><span class="num">02</span><span class="name">Электро<br>монтаж</span></div>
+      <div class="tile" data-cat="Сантехника и отопление" role="button" tabindex="0" aria-label="Сантехника и отопление — исполнители" style="background:#41907A;color:#fff"><span class="num">03</span><span class="name">Сантехника и отопление</span></div>
+      <div class="tile" data-cat="Отделочные работы" role="button" tabindex="0" aria-label="Отделочные работы — исполнители" style="background:#BFBDA7;color:#0A0A0A"><span class="num">04</span><span class="name">Отделочные работы</span></div>
+      <div class="tile" data-cat="Кровля и фасады" role="button" tabindex="0" aria-label="Кровля и фасады — исполнители" style="background:#993333;color:#fff"><span class="num">05</span><span class="name">Кровля и фасады</span></div>
+      <div class="tile" data-cat="Проектирование" role="button" tabindex="0" aria-label="Проектирование — исполнители" style="background:#847E96;color:#fff"><span class="num">06</span><span class="name">Проекти-рование</span></div>
+      <div class="tile" data-cat="Демонтаж" role="button" tabindex="0" aria-label="Демонтаж — исполнители" style="background:#6575A8;color:#fff"><span class="num">07</span><span class="name">Демонтаж</span></div>
+      <div class="tile" data-cat="Аренда спецтехники" role="button" tabindex="0" aria-label="Аренда спецтехники — исполнители" style="background:#FEF577;color:#0A0A0A"><span class="num">08</span><span class="name">Аренда спецтехники</span></div>
     </div>
   </div>
 
@@ -333,14 +337,14 @@ footer b{color:#fff}
       </div>
     </div>
     <div class="mosaic">
-      <div class="tile" style="background:#BFBDA7;color:#0A0A0A"><span class="num">01</span><span class="name">Цемент и сухие смеси</span></div>
-      <div class="tile" style="background:#993333;color:#fff"><span class="num">02</span><span class="name">Кирпич и блоки</span></div>
-      <div class="tile" style="background:#6575A8;color:#fff"><span class="num">03</span><span class="name">Металло<br>прокат</span></div>
-      <div class="tile" style="background:#41907A;color:#fff"><span class="num">04</span><span class="name">Пило<br>материалы</span></div>
-      <div class="tile" style="background:#847E96;color:#fff"><span class="num">05</span><span class="name">Изоляция и кровля</span></div>
-      <div class="tile" style="background:#3AAAFA;color:#0A0A0A"><span class="num">06</span><span class="name">Электрика и кабель</span></div>
-      <div class="tile" style="background:#FE4814;color:#fff"><span class="num">07</span><span class="name">Инструмент и оснастка</span></div>
-      <div class="tile" style="background:#FEF577;color:#0A0A0A"><span class="num">08</span><span class="name">Отделочные материалы</span></div>
+      <div class="tile" data-cat="Цемент и сухие смеси" role="button" tabindex="0" aria-label="Цемент и сухие смеси — поставщики" style="background:#BFBDA7;color:#0A0A0A"><span class="num">01</span><span class="name">Цемент и сухие смеси</span></div>
+      <div class="tile" data-cat="Кирпич и блоки" role="button" tabindex="0" aria-label="Кирпич и блоки — поставщики" style="background:#993333;color:#fff"><span class="num">02</span><span class="name">Кирпич и блоки</span></div>
+      <div class="tile" data-cat="Металлопрокат" role="button" tabindex="0" aria-label="Металлопрокат — поставщики" style="background:#6575A8;color:#fff"><span class="num">03</span><span class="name">Металло<br>прокат</span></div>
+      <div class="tile" data-cat="Пиломатериалы" role="button" tabindex="0" aria-label="Пиломатериалы — поставщики" style="background:#41907A;color:#fff"><span class="num">04</span><span class="name">Пило<br>материалы</span></div>
+      <div class="tile" data-cat="Изоляция и кровля" role="button" tabindex="0" aria-label="Изоляция и кровля — поставщики" style="background:#847E96;color:#fff"><span class="num">05</span><span class="name">Изоляция и кровля</span></div>
+      <div class="tile" data-cat="Электрика и кабель" role="button" tabindex="0" aria-label="Электрика и кабель — поставщики" style="background:#3AAAFA;color:#0A0A0A"><span class="num">06</span><span class="name">Электрика и кабель</span></div>
+      <div class="tile" data-cat="Инструмент и оснастка" role="button" tabindex="0" aria-label="Инструмент и оснастка — поставщики" style="background:#FE4814;color:#fff"><span class="num">07</span><span class="name">Инструмент и оснастка</span></div>
+      <div class="tile" data-cat="Отделочные материалы" role="button" tabindex="0" aria-label="Отделочные материалы — поставщики" style="background:#FEF577;color:#0A0A0A"><span class="num">08</span><span class="name">Отделочные материалы</span></div>
     </div>
   </div>
 
@@ -500,6 +504,29 @@ footer b{color:#fff}
 
     <div class="search">
       <input id="catQ" type="search" placeholder="Поиск: компания, услуга, город…" aria-label="Поиск по каталогу">
+      <select id="catCat" aria-label="Фильтр по категории">
+        <option value="all">Все категории</option>
+        <optgroup label="Услуги">
+          <option value="Общестроительные работы">Общестроительные работы</option>
+          <option value="Электромонтаж">Электромонтаж</option>
+          <option value="Сантехника и отопление">Сантехника и отопление</option>
+          <option value="Отделочные работы">Отделочные работы</option>
+          <option value="Кровля и фасады">Кровля и фасады</option>
+          <option value="Проектирование">Проектирование</option>
+          <option value="Демонтаж">Демонтаж</option>
+          <option value="Аренда спецтехники">Аренда спецтехники</option>
+        </optgroup>
+        <optgroup label="Материалы">
+          <option value="Цемент и сухие смеси">Цемент и сухие смеси</option>
+          <option value="Кирпич и блоки">Кирпич и блоки</option>
+          <option value="Металлопрокат">Металлопрокат</option>
+          <option value="Пиломатериалы">Пиломатериалы</option>
+          <option value="Изоляция и кровля">Изоляция и кровля</option>
+          <option value="Электрика и кабель">Электрика и кабель</option>
+          <option value="Инструмент и оснастка">Инструмент и оснастка</option>
+          <option value="Отделочные материалы">Отделочные материалы</option>
+        </optgroup>
+      </select>
       <select id="catRole" aria-label="Фильтр по роли">
         <option value="all">Все роли</option>
         <option value="Подрядчик">Подрядчики</option>
@@ -568,7 +595,7 @@ footer b{color:#fff}
         <div class="body">
           <div class="prow1">
             <span class="ava" style="background:#3AAAFA">СУ</span>
-            <div><div class="pname">СтройБаза «Урал»</div><div class="prole">Поставщик · Материалы</div></div>
+            <div><div class="pname">СтройБаза «Урал»</div><div class="prole">Поставщик · Пиломатериалы</div></div>
           </div>
           <div class="pmeta"><span class="stars">★★★★★</span><b>4,8</b><span>(3 отзыва)</span><span>· Екатеринбург</span></div>
         </div>
@@ -589,6 +616,160 @@ footer b{color:#fff}
         <div class="cbtns">
           <a class="cb-call" href="tel:+78125557890">☎ Позвонить</a>
           <a class="cb-wa" href="https://wa.me/78125557890" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava">СК</span>
+            <div><div class="pname">СтройКонтур</div><div class="prole">Подрядчик · Общестроительные работы</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★☆</span><b>4,5</b><span>(2 отзыва)</span><span>· 7 заказов · Казань</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78432223344">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78432223344" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#993333">СТ</span>
+            <div><div class="pname">СанТехСервис</div><div class="prole">Подрядчик · Сантехника и отопление</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,6</b><span>(5 отзывов)</span><span>· 12 заказов · Казань</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78432224455">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78432224455" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#847E96">ПМ</span>
+            <div><div class="pname">ПроектМастер</div><div class="prole">Подрядчик · Проектирование</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,8</b><span>(3 отзыва)</span><span>· 6 заказов · Москва</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74951220077">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74951220077" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#BFBDA7">ЧД</span>
+            <div><div class="pname">ЧистыйДемонтаж</div><div class="prole">Подрядчик · Демонтаж</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,7</b><span>(4 отзыва)</span><span>· 15 заказов · Москва</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74951220088">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74951220088" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#FEF577;color:#0A0A0A">ТР</span>
+            <div><div class="pname">СпецТех-Рента</div><div class="prole">Подрядчик · Аренда спецтехники</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★☆</span><b>4,5</b><span>(2 отзыва)</span><span>· 8 заказов · Московская обл.</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74991230099">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74991230099" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#BFBDA7">СС</span>
+            <div><div class="pname">СухоСмесь</div><div class="prole">Поставщик · Цемент и сухие смеси</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,6</b><span>(4 отзыва)</span><span>· Москва</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74951230101">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74951230101" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#993333">БМ</span>
+            <div><div class="pname">БлокМаркет</div><div class="prole">Поставщик · Кирпич и блоки</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,7</b><span>(3 отзыва)</span><span>· Московская обл.</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74951230202">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74951230202" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#41907A">ИП</span>
+            <div><div class="pname">ИзоляцияПро</div><div class="prole">Поставщик · Изоляция и кровля</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,8</b><span>(2 отзыва)</span><span>· Санкт-Петербург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78124257080">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78124257080" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#3AAAFA;color:#0A0A0A">ЭБ</span>
+            <div><div class="pname">ЭлектрикаБаза</div><div class="prole">Поставщик · Электрика и кабель</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★☆</span><b>4,5</b><span>(5 отзывов)</span><span>· Екатеринбург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+73433001313">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/73433001313" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#FE4814">ИН</span>
+            <div><div class="pname">ИнструментПрофи</div><div class="prole">Поставщик · Инструмент и оснастка</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,7</b><span>(4 отзыва)</span><span>· Москва</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+74956403030">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/74956403030" target="_blank" rel="noopener">✉ Написать</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="body">
+          <div class="prow1">
+            <span class="ava" style="background:#6575A8">ОМ</span>
+            <div><div class="pname">ОтделкаМаркет</div><div class="prole">Поставщик · Отделочные материалы</div></div>
+          </div>
+          <div class="pmeta"><span class="stars">★★★★★</span><b>4,8</b><span>(3 отзыва)</span><span>· Санкт-Петербург</span></div>
+        </div>
+        <div class="cbtns">
+          <a class="cb-call" href="tel:+78125556060">☎ Позвонить</a>
+          <a class="cb-wa" href="https://wa.me/78125556060" target="_blank" rel="noopener">✉ Написать</a>
         </div>
       </div>
     </div>
@@ -712,13 +893,15 @@ footer b{color:#fff}
 
 <script>
 // ── вкладки ──
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on', b.getAttribute('data-tab')===t)});
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on', s.id==='scr-'+t)});
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 document.querySelectorAll('[data-tab]').forEach(function(el){
   el.addEventListener('click', function(e){
     e.preventDefault();
-    var t = el.getAttribute('data-tab');
-    document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on', b.getAttribute('data-tab')===t)});
-    document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on', s.id==='scr-'+t)});
-    window.scrollTo({top:0, behavior:'smooth'});
+    showTab(el.getAttribute('data-tab'));
   });
 });
 
@@ -952,21 +1135,25 @@ smPrices.addEventListener('click', function(e){
   }
 });
 
-// ── каталог: поиск и фильтр ──
+// ── каталог: поиск и фильтры ──
 var catCards = [].slice.call(document.querySelectorAll('#scr-catalog .pcard'));
 var catQ = document.getElementById('catQ');
 var catRole = document.getElementById('catRole');
+var catCat = document.getElementById('catCat');
 catCards.forEach(function(c){
-  var role = (c.querySelector('.prole').textContent.split('·')[0] || '').trim();
-  c.setAttribute('data-role', role);
+  var parts = c.querySelector('.prole').textContent.split('·');
+  c.setAttribute('data-role', (parts[0] || '').trim());
+  c.setAttribute('data-cat', (parts[1] || '').trim());
   c.setAttribute('data-search', (c.textContent || '').toLowerCase().replace(/\s+/g,' '));
 });
 function catFilter(){
   var q = (catQ.value || '').trim().toLowerCase().replace(/\s+/g,' ');
   var role = catRole.value;
+  var cat = catCat.value;
   var n = 0;
   catCards.forEach(function(c){
     var ok = (role === 'all' || c.getAttribute('data-role') === role) &&
+              (cat === 'all' || c.getAttribute('data-cat') === cat) &&
               (!q || c.getAttribute('data-search').indexOf(q) > -1);
     c.style.display = ok ? '' : 'none';
     if(ok) n++;
@@ -975,7 +1162,28 @@ function catFilter(){
 }
 catQ.addEventListener('input', catFilter);
 catRole.addEventListener('change', catFilter);
+catCat.addEventListener('change', catFilter);
 catFilter();
+
+// ── плитки категорий на главной → каталог с фильтром ──
+function tileGo(cat){
+  showTab('catalog');
+  catCat.value = cat;
+  catFilter();
+}
+document.addEventListener('click', function(e){
+  var t = e.target;
+  while(t && t !== document.body && !(t.classList && t.classList.contains('tile') && t.getAttribute('data-cat'))) t = t.parentNode;
+  if(t && t !== document.body && t.classList && t.classList.contains('tile')) tileGo(t.getAttribute('data-cat'));
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target;
+  if(t && t.classList && t.classList.contains('tile') && t.getAttribute('data-cat')){
+    e.preventDefault();
+    tileGo(t.getAttribute('data-cat'));
+  }
+});
 
 // ── заказы: модалка размещения ──
 var ordModal = document.getElementById('ordModal');
